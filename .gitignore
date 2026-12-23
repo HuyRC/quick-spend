@@ -1,0 +1,30 @@
+﻿# Dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Build output
+_dist/
+dist/
+build/
+.expo/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local and generated files
+.DS_Store
+Thumbs.db
+*.log
+
+# Project instructions and private planning documents
+/context/
+/AGENTS.md
+/plane.md
+/Kế hoạch*.md
