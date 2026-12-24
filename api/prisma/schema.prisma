@@ -1,0 +1,80 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String     @id @default(uuid()) @db.Uuid
+  email        String     @unique
+  passwordHash String?    @map("password_hash")
+  googleId     String?    @unique @map("google_id")
+  createdAt    DateTime   @default(now()) @map("created_at")
+
+  categories   Category[]
+  expenses     Expense[]
+  budgets      Budget[]
+
+  @@map("users")
+}
+
+model Category {
+  id            String    @id @default(uuid()) @db.Uuid
+  userId        String    @map("user_id") @db.Uuid
+  name          String
+  icon          String
+  color         String
+  updatedAt     DateTime  @default(now()) @map("updated_at")
+  deletedAt     DateTime? @map("deleted_at")
+  serverVersion BigInt    @default(0) @map("server_version")
+
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expenses      Expense[]
+  budgets       Budget[]
+
+  @@index([userId, serverVersion])
+  @@map("categories")
+}
+
+model Expense {
+  id            String    @id @default(uuid()) @db.Uuid
+  userId        String    @map("user_id") @db.Uuid
+  categoryId    String?   @map("category_id") @db.Uuid
+  amount        Int
+  note          String
+  spentAt       DateTime  @map("spent_at")
+  updatedAt     DateTime  @default(now()) @map("updated_at")
+  deletedAt     DateTime? @map("deleted_at")
+  serverVersion BigInt    @default(0) @map("server_version")
+
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category      Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  @@index([userId, serverVersion])
+  @@index([userId, spentAt])
+  @@map("expenses")
+}
+
+model Budget {
+  id            String    @id @default(uuid()) @db.Uuid
+  userId        String    @map("user_id") @db.Uuid
+  categoryId    String?   @map("category_id") @db.Uuid
+  month         String
+  limitAmount   Int       @map("limit_amount")
+  updatedAt     DateTime  @default(now()) @map("updated_at")
+  deletedAt     DateTime? @map("deleted_at")
+  serverVersion BigInt    @default(0) @map("server_version")
+
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category      Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  @@index([userId, serverVersion])
+  @@index([userId, month])
+  @@map("budgets")
+}

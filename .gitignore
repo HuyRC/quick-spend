@@ -1,4 +1,4 @@
-﻿# Dependencies
+# Dependencies
 node_modules/
 
 # Environment variables and secrets
@@ -25,9 +25,8 @@ Thumbs.db
 
 # Project instructions and private planning documents
 /context/
+/notes/
 /AGENTS.md
-/plane.md
-/Kế hoạch*.md
 
 /mobile/.claude/
 **/AGENTS.md
